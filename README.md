@@ -86,6 +86,7 @@ Tags containing `-rc`, `-beta`, or `-alpha` go to `testing` only. Final releases
 3. This repo's CI downloads the `.deb` from each source project's latest stable tag (`stable`) and newest tag, final or prerelease (`testing`), skipping any release already fetched in a previous run (a cached `debs/` keyed on the resolved versions)
 4. `reprepro` builds the APT repository metadata for both `stable` and `testing` suites
 5. GitHub Pages serves the result
+6. Every run also triggers [odio-pacman-repo](https://github.com/b0bbywan/odio-pacman-repo), which publishes the Arch Linux packages of odio projects at `pacman.odio.love`
 
 A scheduled rebuild (Monday and Thursday 04:00 UTC) catches any missed releases and keeps the `.deb` cache warm (GitHub evicts caches after 7 days without access). Thanks to the cache, a rebuild with no new releases re-downloads nothing — keeping source projects' GitHub download counters honest. No binaries stored in git — source projects remain the single source of truth.
 
@@ -115,6 +116,7 @@ gpg --armor --export-secret-keys "apt@odio.love"
 |--------|-------|-------------|
 | `GPG_PRIVATE_KEY` | `apt-repo` | GPG private key for signing |
 | `APT_REPO_TOKEN` | `go-odio-api`, `odioctl`, `go-mpd-discplayer`, `spotifyd`, `odio-mympd`, `odio-qbz`, `mpd2mpris`, `odio-framebuffer-ui`, `gstreamer1.0-openaptx` | PAT with `repo` scope to trigger dispatch |
+| `PACMAN_REPO_TOKEN` | `apt-repo` | Fine-grained token limited to `odio-pacman-repo`, with `Actions: write` |
 
 ### 3. Enable GitHub Pages
 
