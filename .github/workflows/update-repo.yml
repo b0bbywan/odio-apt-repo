@@ -87,3 +87,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  trigger-pacman:
+    name: Trigger pacman repository
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: gh workflow run update-repo.yml -R b0bbywan/odio-pacman-repo --ref main
+        env:
+          GH_TOKEN: ${{ secrets.PACMAN_REPO_TOKEN }}
